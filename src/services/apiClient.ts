@@ -1,5 +1,8 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
-const TOKEN_KEY = "techware_token";
+const rawApiUrl = process.env.NEXT_PUBLIC_API_URL?.trim();
+const API_URL =
+  rawApiUrl && rawApiUrl.startsWith("https://")
+    ? rawApiUrl.replace(/\/+$/, "")
+    : "https://techware-blog-api.vercel.app/api/v1";
 
 export class ApiError extends Error {
   status: number;
