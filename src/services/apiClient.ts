@@ -3,7 +3,7 @@ const API_URL =
   rawApiUrl && rawApiUrl.startsWith("https://")
     ? rawApiUrl.replace(/\/+$/, "")
     : "https://techware-blog-api.vercel.app/api/v1";
-
+const TOKEN_KEY = "techware_token";
 export class ApiError extends Error {
   status: number;
   code?: string;
